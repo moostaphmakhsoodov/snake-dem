@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#7d9a45">
+  <title>Snake</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- Asosiy menyu -->
+    <section id="screen-menu" class="screen">
+      <canvas id="title-canvas" width="232" height="56" aria-label="Snake"></canvas>
+      <div class="stack">
+        <button class="pill" data-action="start" data-i18n="menu_start"></button>
+        <button class="pill" data-action="settings" data-i18n="menu_settings"></button>
+        <button class="pill" data-action="exit" data-i18n="menu_exit"></button>
+      </div>
+    </section>
+
+    <!-- Qiyinlik tanlash -->
+    <section id="screen-difficulty" class="screen hidden">
+      <h2 data-i18n="difficulty_title"></h2>
+      <div class="stack">
+        <button class="pill" data-difficulty="easy"><span data-i18n="easy"></span><small data-meta="easy"></small></button>
+        <button class="pill" data-difficulty="medium"><span data-i18n="medium"></span><small data-meta="medium"></small></button>
+        <button class="pill" data-difficulty="hard"><span data-i18n="hard"></span><small data-meta="hard"></small></button>
+      </div>
+      <button class="pill ghost" data-action="back-menu" data-i18n="back"></button>
+    </section>
+
+    <!-- Level tanlash -->
+    <section id="screen-levels" class="screen hidden">
+      <h2 data-i18n="level_title"></h2>
+      <p id="levels-sub" class="sub"></p>
+      <div id="level-grid"></div>
+      <button class="pill ghost" data-action="back-difficulty" data-i18n="back"></button>
+    </section>
+
+    <!-- Sozlamalar -->
+    <section id="screen-settings" class="screen hidden">
+      <h2 data-i18n="settings_title"></h2>
+      <div class="panel">
+        <label class="row"><span data-i18n="music_volume"></span><input type="range" id="vol-music" min="0" max="100"></label>
+        <label class="row"><span data-i18n="sfx_volume"></span><input type="range" id="vol-sfx" min="0" max="100"></label>
+        <div class="row"><span data-i18n="language"></span>
+          <div class="seg" id="seg-lang">
+            <button data-lang="uz">O'zbek</button>
+            <button data-lang="ru">Русский</button>
+            <button data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="row"><span data-i18n="music_track"></span>
+          <div class="seg" id="seg-track">
+            <button data-track="0" data-i18n="track1"></button>
+            <button data-track="1" data-i18n="track2"></button>
+          </div>
+        </div>
+        <div class="row"><span data-i18n="mute"></span>
+          <div class="seg"><button id="btn-mute" data-action="mute"></button></div>
+        </div>
+      </div>
+      <button class="pill ghost" data-action="back-menu" data-i18n="back"></button>
+    </section>
+
+    <!-- O'yin -->
+    <section id="screen-game" class="screen hidden">
+      <div id="hud">
+        <div class="hud-item"><small data-i18n="hud_round"></small><b id="hud-round">1</b></div>
+        <div class="hud-item"><small id="hud-weapon-name"></small><b id="hud-hits"></b></div>
+        <div class="hud-item"><small data-i18n="hud_len"></small><b id="hud-len">3</b></div>
+        <div class="hud-item"><small data-i18n="hud_score"></small><b id="hud-score">0</b></div>
+        <button id="btn-pause" class="icon-btn" data-action="pause" aria-label="Pause">❚❚</button>
+      </div>
+      <div id="board">
+        <canvas id="game-canvas"></canvas>
+        <div id="banner" class="hidden"></div>
+        <div id="toast"></div>
+      </div>
+      <div id="hint" data-i18n="hint_keys"></div>
+      <div id="controls">
+        <div id="dpad">
+          <button class="pad up" data-dir="up">▲</button>
+          <button class="pad left" data-dir="left">◀</button>
+          <button class="pad right" data-dir="right">▶</button>
+          <button class="pad down" data-dir="down">▼</button>
+        </div>
+        <button id="btn-fire" data-i18n="fire"></button>
+      </div>
+    </section>
+
+    <!-- Chiqib ketdi -->
+    <section id="screen-bye" class="screen hidden">
+      <h2 data-i18n="bye"></h2>
+      <button class="pill" data-action="reopen" data-i18n="bye_again"></button>
+    </section>
+
+    <!-- Oynalar -->
+    <div id="overlay-pause" class="overlay hidden">
+      <h2 data-i18n="paused"></h2>
+      <button class="pill" data-action="resume" data-i18n="resume"></button>
+      <button class="pill ghost" data-action="to-menu" data-i18n="to_menu"></button>
+    </div>
+
+    <div id="overlay-over" class="overlay hidden">
+      <h2 data-i18n="game_over"></h2>
+      <p class="sub" data-i18n="eaten"></p>
+      <div class="panel stats">
+        <div><span data-i18n="score"></span><b id="over-score">0</b></div>
+        <div><span data-i18n="round_reached"></span><b id="over-round">1</b></div>
+        <div><span data-i18n="best"></span><b id="over-best">0</b></div>
+      </div>
+      <button class="pill" data-action="again" data-i18n="play_again"></button>
+      <button class="pill ghost" data-action="to-menu" data-i18n="to_menu"></button>
+    </div>
+
+    <div id="modal-exit" class="overlay hidden">
+      <h2 data-i18n="exit_title"></h2>
+      <p class="sub" data-i18n="exit_text"></p>
+      <div class="row-btns">
+        <button class="pill small" data-action="exit-yes" data-i18n="yes"></button>
+        <button class="pill small ghost" data-action="exit-no" data-i18n="no"></button>
+      </div>
+    </div>
+
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
