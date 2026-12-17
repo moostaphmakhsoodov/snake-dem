@@ -53,6 +53,8 @@ Snake dem/
 │   └── main.js           Ekranlar, tugmalar, boshqaruv, o'yin sikli
 ├── tests/simulate.mjs    Brauzersiz avtomatik tekshiruv (17 ta)
 ├── package.json          `npm start` va `npm test` qisqa buyruqlari
+├── README.md             O'quvchilar uchun qisqa tavsif va o'ynash havolasi
+├── .gitignore            Git'ga kirmaydigan fayllar (.DS_Store, .claude/ va hokazo)
 ├── Architector.md · Logic.md · Insturtion.md
 ```
 
@@ -103,6 +105,7 @@ node tests/simulate.mjs
 9. **`render.js`:** Canvas'ga chizish: kamalak ilon, shaxmat katakli maydon, toshlar, avtomatchi, effektlar.
 10. **`index.html`, `style.css`, `main.js`:** menyu, ekranlar, tugmalar, klaviatura va telefon boshqaruvi, o'yin sikli.
 11. **Sinov:** serverni ishga tushirib, telefon o'lchamida (375×812) brauzerda hamma ekran va asosiy qoida tekshirildi (6-bo'lim).
+12. **Internetga chiqarish:** loyiha GitHub'ga yuklandi va GitHub Pages orqali ochildi (13-bo'lim).
 
 ---
 
@@ -288,7 +291,56 @@ Balansni o'zgartirish: `js/config.js` ni oching, raqamni tahrir qiling, sahifani
 
 ---
 
-## 13. O'zgarishlar tarixi
+## 13. GitHub va internetda ochish (o'quvchilar uchun)
+
+**Jonli havola:** https://moostaphmakhsoodov.github.io/snake-dem/
+**Kod:** https://github.com/moostaphmakhsoodov/snake-dem
+
+### Nega GitHub Pages
+O'yin faqat statik fayllardan iborat (HTML, CSS, JS), serverda hech narsa hisoblanmaydi. GitHub Pages shunday fayllarni bepul va HTTPS bilan beradi, o'quvchilar telefonida ham ochiladi. Bitta shart: **bepul akkauntda repozitoriy ochiq (public) bo'lishi kerak**.
+
+### Qanday qilindi
+1. Papkada git repozitoriy ochildi va birinchi commit qilindi:
+   ```bash
+   git init -b main && git add -A && git commit -m "Snake"
+   ```
+2. GitHub'da ochiq repozitoriy yaratildi (`gh` buyrug'i bilan, brauzersiz):
+   ```bash
+   gh repo create snake-dem --public --source . --remote origin
+   ```
+3. Kod yuklandi:
+   ```bash
+   git push -u origin main
+   ```
+4. GitHub Pages yoqildi (manba: `main` shoxining ildizi):
+   ```bash
+   gh api -X POST repos/moostaphmakhsoodov/snake-dem/pages -f "source[branch]=main" -f "source[path]=/"
+   ```
+5. Sayt qurilishi kutildi (taxminan 1 daqiqa), holatini ko'rish:
+   ```bash
+   gh api repos/moostaphmakhsoodov/snake-dem/pages/builds/latest --jq .status
+   ```
+   `built` bo'lgach havola ochiladi.
+6. Jonli havolada o'yin tekshirildi: menyu, o'yin boshlanishi, avtomatchi harakati, konsolda xato yo'q.
+
+### Nima uchun ishlaydi
+Hamma fayl yo'llari **nisbiy** (`css/style.css`, `js/main.js`), shuning uchun sayt `/snake-dem/` ichki yo'lida ham ishlayveradi. ES modullar HTTPS orqali muammosiz yuklanadi.
+
+### O'zgartirish kiritgandan keyin yangilash
+```bash
+git add -A && git commit -m "Nima o'zgargani" && git push
+```
+`main` shoxiga yuklangach, sayt 1 daqiqa ichida yangilanadi. Agar o'quvchida eski versiya ko'rinsa, sahifani qayta yuklash (telefonda: sahifani pastga tortish yoki brauzer keshini tozalash) kifoya.
+
+### E'tibor bering
+- **Rekord va progress qurilmada saqlanadi.** Har bir o'quvchining ochilgan levellari, rekordi va sozlamalari faqat o'zining telefonida (`localStorage`) turadi. Umumiy reyting yo'q.
+- **Repozitoriy ochiq**, `Architector.md`, `Logic.md` va `Insturtion.md` ham hamma uchun ko'rinadi.
+- **SSH emas, HTTPS.** Bu kompyuterdagi SSH kaliti boshqa GitHub akkauntga ulangan, shuning uchun yuklash `gh` dagi kirish orqali HTTPS bilan qilindi (`origin` manzili `https://github.com/...`). Terminalda parol so'rasa, bir marta `gh auth setup-git` ni ishga tushiring.
+- **Telefonda ovoz.** Brauzerlar ovozni birinchi bosishdan keyingina yoqadi, shuning uchun musiqa menyudagi birinchi tugma bosilganda boshlanadi.
+
+---
+
+## 14. O'zgarishlar tarixi
 
 ### 2026-12-17: ilon tezligi va zarba aniqligi
 
